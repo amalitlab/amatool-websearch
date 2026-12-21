@@ -8,7 +8,7 @@ with the provider credential supplied inline per request.
 
 Design and decisions: amalit-server#647 (core-side spine merged in
 amalit-server#648). This is a *separate* capability from
-[`amatool-webfetch`](https://github.com/hadron-memory/hadrontool-webfetch),
+[`amatool-webfetch`](https://github.com/amalitlab/amatool-webfetch),
 delivered by a *separate* stateless tool — not a mode of fetch. It is the
 reference implementation of the versioned, provider-agnostic **`web-search@1`**
 contract (platform specs `cor:web:020*`), so a conforming third-party tool can

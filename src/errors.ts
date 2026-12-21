@@ -1,7 +1,7 @@
 /**
- * Typed error catalog — stable public surface (hadron-server#647).
+ * Typed error catalog — stable public surface (amalit-server#647).
  *
- * Codes are the PUBLIC contract: hadron-server's webSearchClient passes them
+ * Codes are the PUBLIC contract: amalit-server's webSearchClient passes them
  * through to GraphQL `extensions.webSearchErrorCode` verbatim, so their
  * meanings must stay stable. New codes may be added; existing ones never
  * change meaning. The response body shape is `{ error: <code>, message, ... }`

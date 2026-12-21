@@ -1,19 +1,19 @@
-# hadrontool-websearch
+# amatool-websearch
 
 Stateless web **search** capability tool for the
-[Hadron Memory](https://hadronmemory.com/) platform. It gives headless LLM runs
+[Amalit Memory](https://us.amalit.ai/) platform. It gives headless LLM runs
 a governed way to query an external search provider and get back a ranked list
 of result references (title, URL, snippet) — behind a fixed provider allowlist,
 with the provider credential supplied inline per request.
 
-Design and decisions: hadron-server#647 (core-side spine merged in
-hadron-server#648). This is a *separate* capability from
-[`hadrontool-webfetch`](https://github.com/hadron-memory/hadrontool-webfetch),
+Design and decisions: amalit-server#647 (core-side spine merged in
+amalit-server#648). This is a *separate* capability from
+[`amatool-webfetch`](https://github.com/hadron-memory/hadrontool-webfetch),
 delivered by a *separate* stateless tool — not a mode of fetch. It is the
 reference implementation of the versioned, provider-agnostic **`web-search@1`**
 contract (platform specs `cor:web:020*`), so a conforming third-party tool can
 be swapped in with no caller change. **All authorization happens in
-hadron-server** before a request reaches this service.
+amalit-server** before a request reaches this service.
 
 ## Operation
 
@@ -45,7 +45,7 @@ hadron-server** before a request reaches this service.
 }
 ```
 
-Errors use a stable typed catalog (passed through by hadron-server's
+Errors use a stable typed catalog (passed through by amalit-server's
 `webSearchClient` as `extensions.webSearchErrorCode`): `validation_error`,
 `provider_not_configured`, `provider_unauthorized`, `provider_rejected`,
 `provider_rate_limited`, `upstream_unreachable`, `upstream_timeout`.
@@ -59,7 +59,7 @@ provider (endpoint + param mapping + response normalization). Ships with
 `brave` (default) and `bing`. A request names a provider *slug*, never a URL:
 the destination is always one of these fixed constants, which is why this
 surface needs no SSRF guard or connection pinning (spec `cor:web:020:02`). The
-provider API key is **not** stored here — hadron-server sources it and passes it
+provider API key is **not** stored here — amalit-server sources it and passes it
 inline via `auth`.
 
 ## Commands

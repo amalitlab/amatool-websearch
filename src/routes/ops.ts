@@ -2,7 +2,7 @@
  * Operations plane — POST /ops/<operation> (internal, bearer-gated).
  *
  * Every response is JSON. Errors use the typed catalog (src/errors.ts) —
- * hadron-server's webSearchClient passes the `error` code through verbatim as
+ * amalit-server's webSearchClient passes the `error` code through verbatim as
  * `extensions.webSearchErrorCode`. The tool is stateless: there is no
  * idempotency plane; a search is a GET-idempotent read the caller may retry.
  */

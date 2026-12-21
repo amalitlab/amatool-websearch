@@ -29,7 +29,7 @@ export function createApp(options: AppOptions = {}): Express {
   const auth = requireAuth(options.serviceToken ?? config.serviceToken);
 
   app.get('/info', auth, (_req, res) => {
-    res.json({ name: 'hadrontool-websearch', version: VERSION, operations: Object.keys(OPERATIONS) });
+    res.json({ name: 'amatool-websearch', version: VERSION, operations: Object.keys(OPERATIONS) });
   });
 
   app.use('/ops', auth, opsRouter(options.searchDeps ?? defaultDeps));

@@ -1,8 +1,8 @@
-# hadrontool-websearch — stateless web search capability tool.
+# amatool-websearch — stateless web search capability tool.
 #
 # Built by Komodo from this repo's `main`, pushed to GHCR, deployed on the
 # `komodo_default` network as an INTERNAL-ONLY service: no Traefik router, no
-# public DNS. hadron-server reaches it by container name at
+# public DNS. amalit-server reaches it by container name at
 # http://hadrontool-websearch:8080. Secrets are injected at runtime by Doppler
 # (`doppler run --`), matching the other services — Komodo sets only
 # DOPPLER_TOKEN.
@@ -28,7 +28,7 @@ ENV NODE_ENV=production \
 #
 # COPY every tsconfig the build references: `npm run build` runs
 # `tsc -p tsconfig.build.json`, so that file must be in the image or the build
-# fails with TS5058 (hadrontool-webfetch#3).
+# fails with TS5058 (amatool-webfetch#3).
 COPY package.json package-lock.json ./
 RUN npm ci --include=dev
 COPY tsconfig.json tsconfig.build.json ./

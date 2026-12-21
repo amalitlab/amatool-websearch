@@ -35,7 +35,7 @@ export const DEFAULT_COUNT = 10;
 export const MAX_COUNT = 20;
 export const SEARCH_TIMEOUT_MS = 10_000;
 const MAX_RESPONSE_BYTES = 5_000_000;
-const USER_AGENT = 'hadrontool-websearch/0.1 (+https://hadronmemory.com)';
+const USER_AGENT = 'amatool-websearch/0.1 (+https://us.amalit.ai)';
 
 /** Structural response shape — satisfied by undici's fetch Response. */
 export interface SearchFetchResponse {

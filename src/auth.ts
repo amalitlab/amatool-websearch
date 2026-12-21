@@ -1,7 +1,7 @@
 /**
  * The inline credential channel (spec cor:web:020:02).
  *
- * The provider API key never lives in this tool. hadron-server sources it and
+ * The provider API key never lives in this tool. amalit-server sources it and
  * passes it inline per request as `auth`, in one of the three provider-agnostic
  * shapes the fetch surface also uses (bearer / basic / named header). The tool
  * turns that into a single provider request header and attaches it ONLY to the

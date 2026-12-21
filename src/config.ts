@@ -8,7 +8,7 @@ import { z } from 'zod';
  *
  * This tool is a STATELESS conduit (spec cor:web:020:00): it holds no provider
  * keys. The provider credential arrives inline per request (`auth`), sourced by
- * hadron-server (spec cor:web:020:02). The only infra secret here is the shared
+ * amalit-server (spec cor:web:020:02). The only infra secret here is the shared
  * bearer that gates the internal ops plane.
  */
 const EnvSchema = z.object({

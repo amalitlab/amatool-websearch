@@ -1,15 +1,15 @@
-# Agent dev guide — hadrontool-websearch
+# Agent dev guide — amatool-websearch
 
-**hadrontool-websearch** is an independently-deployed, **stateless** web
-**search** capability tool for the Hadron platform: it gives headless LLM runs a
+**amatool-websearch** is an independently-deployed, **stateless** web
+**search** capability tool for the Amalit platform: it gives headless LLM runs a
 governed way to query an external search provider and receive a ranked list of
-result references. Core (hadron-server) keeps the contract, identity, provider
+result references. Core (amalit-server) keeps the contract, identity, provider
 credentials, and ALL authorization; this tool executes searches and nothing
 else.
 
-**Design issue: hadron-server#647** (core-side spine merged in #648). It is the
+**Design issue: amalit-server#647** (core-side spine merged in #648). It is the
 reference implementation of the versioned, provider-agnostic **`web-search@1`**
-contract — platform specs **`cor:web:020*`**. Sibling tool: `hadrontool-webfetch`
+contract — platform specs **`cor:web:020*`**. Sibling tool: `amatool-webfetch`
 (the stateless template this repo copies); it is a *separate* capability, not a
 mode of fetch.
 
@@ -70,7 +70,7 @@ No database, no Prisma, no migrations, no keys at rest — nothing to set up.
   `source:'external'` so core's framing wraps them.
 - **Agent-agnostic.** No agent names in `src/` (Constitution Invariant #14).
 
-## The core contract (must stay in lockstep with hadron-server)
+## The core contract (must stay in lockstep with amalit-server)
 
 - Endpoint: `POST /ops/search`. Request `{version?, provider?, query, count?,
   freshness?, locale?, providerOptions?, auth?}`; response `{ok, results,
@@ -80,7 +80,7 @@ No database, no Prisma, no migrations, no keys at rest — nothing to set up.
 - Contract version constant: `web-search@1` (`src/search.ts`). Bump additively;
   a request naming an unsupported version is a `validation_error`.
 
-## Use of Hadron
+## Use of Amalit
 
 This tool has no memory of its own — work against the shared ones:
 
@@ -89,5 +89,5 @@ This tool has no memory of its own — work against the shared ones:
 - `hrn:mem:hadronmemory.com:specs` — product specs (`cor:web:020*` is the
   web-search capability contract this tool implements)
 
-Query Hadron before reading code/design (`hadron_find_nodes` → `hadron_get_node`),
+Query Amalit before reading code/design (`hadron_find_nodes` → `hadron_get_node`),
 and capture non-obvious findings as nodes the moment they emerge.

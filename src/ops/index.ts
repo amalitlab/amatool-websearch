@@ -1,5 +1,5 @@
 /**
- * The operation registry — the hadron-server#647 contract surface.
+ * The operation registry — the amalit-server#647 contract surface.
  *
  * `POST /ops/search`; the single operation has ONE zod schema (defineOp parses
  * before the handler runs — no shadow schema to drift from the declared
@@ -9,7 +9,7 @@
  * The response envelope is the normalized, versioned contract (spec
  * cor:web:020:01): `{ results: [{title,url,snippet,rank}], contractVersion,
  * source: 'external' }`. Results are untrusted external input — `source`
- * carries that so hadron-server's framing wraps them.
+ * carries that so amalit-server's framing wraps them.
  */
 
 import { z } from 'zod';

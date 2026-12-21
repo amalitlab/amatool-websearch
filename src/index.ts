@@ -5,7 +5,7 @@ import { logger } from './logger.js';
 const app = createApp();
 
 app.listen(config.port, () => {
-  logger.info('hadrontool-websearch listening', {
+  logger.info('amatool-websearch listening', {
     port: config.port,
     nodeEnv: config.nodeEnv,
     authEnabled: Boolean(config.serviceToken),

@@ -1,7 +1,7 @@
 {
-  "name": "@hadron/hadrontool-websearch",
+  "name": "@amalit/amatool-websearch",
   "version": "0.1.0",
-  "description": "Hadron websearch tool — stateless microservice that queries an external search provider from a fixed allowlist and returns a normalized, versioned result envelope (web-search@1).",
+  "description": "Amalit websearch tool — stateless microservice that queries an external search provider from a fixed allowlist and returns a normalized, versioned result envelope (web-search@1).",
   "type": "module",
   "main": "dist/index.js",
   "engines": {
